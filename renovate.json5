@@ -16,5 +16,11 @@
             ],
             enabled: false,
         },
+        {
+            // These override Orchard Core's dependencies for security; check whether each is still necessary instead
+            // of updating it automatically.
+            matchPackageNames: ['HtmlSanitizer', 'MySqlConnector'],
+            enabled: false,
+        },
     ],
 }

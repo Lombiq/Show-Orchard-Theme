@@ -1,4 +1,5 @@
 using Lombiq.HelpfulExtensions.Extensions.OrchardRecipeMigration.Services;
+using Lombiq.HelpfulLibraries.Common.Utilities;
 using OrchardCore.ContentManagement;
 using System.Threading.Tasks;
 using System.Xml.Linq;
@@ -25,8 +26,8 @@ public class WebsiteOrchardContentConverter : IOrchardContentConverter
             contentItem.Content.Website.Website.Text = websiteField.Attribute("Text")?.Value;
         }
 
-        contentItem.Content.Website.Interview.Value =
-            bool.Parse(element.Element("BooleanField.Interview")?.Attribute("Value")?.Value);
+        contentItem.Content.Website.Interview.Value = ConversionHelpers.IsTrue(
+            element.Element("BooleanField.Interview")?.Attribute("Value")?.Value);
 
         return Task.CompletedTask;
     }

@@ -34,7 +34,10 @@ public class CategoryOrchardExportConverter : IOrchardExportConverter
             }
         }
 
-        var aliasToTermIds = importedTerms.ToDictionary(key => key.GetOrCreate<OrchardIds>().ExportId, value => value.ContentItemId);
+        var aliasToTermIds = importedTerms
+            .SelectWhere(item => item.GetOrCreate<OrchardIds>().ExportId is { Length: > 0 } id
+                ? new { Key = id, Value = item.ContentItemId } : null)
+            .ToDictionary(pair => pair.Key, pair => pair.Value);
         var oldWebsites = document.Root?.Element("Content")?.Elements("Website").CastWhere<XElement>() ?? [];
         var newWebsites = GetNewWebsites(contentItems);
 
@@ -59,7 +62,7 @@ public class CategoryOrchardExportConverter : IOrchardExportConverter
         contentItems.RemoveAll(item => item.ContentType == "CategoryTerm");
     }
 
-    internal static List<(ContentItem Website, string ExportId)> GetNewWebsites(IList<ContentItem> contentItems) =>
+    internal static List<(ContentItem Website, string? ExportId)> GetNewWebsites(IList<ContentItem> contentItems) =>
         contentItems
             .SelectWhere(
                 item => (Website: item, item.GetMaybe<OrchardIds>()?.ExportId),

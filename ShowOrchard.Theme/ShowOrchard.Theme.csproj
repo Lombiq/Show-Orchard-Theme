@@ -65,4 +65,5 @@
 
   <Import Condition="Exists($(LombiqMSBuildOrchardCoreThemeSdkDirectory))" Project="$(LombiqMSBuildOrchardCoreThemeSdkDirectory)Sdk/Import.targets" />
   <Import Condition="!Exists($(LombiqMSBuildOrchardCoreThemeSdkDirectory))" Project="Sdk.targets" Sdk="Lombiq.MSBuild.OrchardCore.Theme.Sdk" Version="2.1.2-alpha.8.osoe-180" />
+
 </Project>

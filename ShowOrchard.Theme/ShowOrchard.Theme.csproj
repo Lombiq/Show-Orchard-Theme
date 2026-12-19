@@ -7,8 +7,7 @@
     <UtilitiesDirectory>$(ThemesDirectory)../Utilities/</UtilitiesDirectory>
     <LombiqHelpfulExtensionsPath>$(ThemesDirectory)../Modules/Lombiq.HelpfulExtensions/Lombiq.HelpfulExtensions/Lombiq.HelpfulExtensions.csproj</LombiqHelpfulExtensionsPath>
     <LombiqMSBuildOrchardCoreThemeSdkDirectory>$(UtilitiesDirectory)Lombiq.MSBuild.Targets/Lombiq.MSBuild.OrchardCore.Theme.Sdk/</LombiqMSBuildOrchardCoreThemeSdkDirectory>
-    <LombiqNodeJsExtensionsDirectory>$(UtilitiesDirectory)Lombiq.NodeJs.Extensions/Lombiq.NodeJs.Extensions/</LombiqNodeJsExtensionsDirectory>
-    <LombiqNodeJsExtensionsPath>$(LombiqNodeJsExtensionsDirectory)Lombiq.NodeJs.Extensions.csproj</LombiqNodeJsExtensionsPath>
+    <LombiqNodeJsExtensionsPath>$(UtilitiesDirectory)Lombiq.NodeJs.Extensions/Lombiq.NodeJs.Extensions/</LombiqNodeJsExtensionsPath>
     <LombiqHostingMediaThemePath>$(ThemesDirectory)Lombiq.Hosting.MediaTheme/Lombiq.Hosting.MediaTheme/Lombiq.Hosting.MediaTheme.csproj</LombiqHostingMediaThemePath>
     <LombiqHostingMediaThemeTargetsProps>$(ThemesDirectory)Lombiq.Hosting.MediaTheme/Lombiq.Hosting.MediaTheme.Targets/Lombiq.Hosting.MediaTheme.Targets.props</LombiqHostingMediaThemeTargetsProps>
     <LombiqHostingMediaThemeTargetsTargets>$(ThemesDirectory)Lombiq.Hosting.MediaTheme/Lombiq.Hosting.MediaTheme.Targets/Lombiq.Hosting.MediaTheme.Targets.targets</LombiqHostingMediaThemeTargetsTargets>
@@ -34,12 +33,12 @@
   </ItemGroup>
 
   <ItemGroup Condition="'$(NuGetBuild)' != 'true' and Exists($(LombiqNodeJsExtensionsPath))">
-    <ProjectReference Include="$(LombiqNodeJsExtensionsPath)" />
+    <ProjectReference Include="$(LombiqNodeJsExtensionsPath)Lombiq.NodeJs.Extensions.csproj" />
   </ItemGroup>
 
   <ImportGroup Condition="'$(NuGetBuild)' != 'true' and Exists($(LombiqNodeJsExtensionsPath))">
-    <Import Project="$(LombiqNodeJsExtensionsDirectory)Lombiq.NodeJs.Extensions.props" />
-    <Import Project="$(LombiqNodeJsExtensionsDirectory)Lombiq.NodeJs.Extensions.targets" />
+    <Import Project="$(LombiqNodeJsExtensionsPath)Lombiq.NodeJs.Extensions.props" />
+    <Import Project="$(LombiqNodeJsExtensionsPath)Lombiq.NodeJs.Extensions.targets" />
   </ImportGroup>
 
   <ItemGroup Condition="'$(NuGetBuild)' == 'true' or !Exists($(LombiqHelpfulExtensionsPath))">
